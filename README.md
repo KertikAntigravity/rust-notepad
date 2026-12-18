@@ -1,6 +1,6 @@
 # Rust Notepad
 
-A native Windows text editor written in Rust using Win32, Direct2D, and DirectWrite, featuring a piece-table buffer and memory-mapped huge-file support.
+A fast, native text editor for **Windows 11** (Rust + Win32, Direct2D, DirectWrite) and **macOS 14+** (native Swift/AppKit/CoreText under `macos/`), featuring a piece-table buffer and memory-mapped huge-file support.
 
 ## Download
 
@@ -78,3 +78,21 @@ Supported flags:
 - `--no-desktop`: Skips creating the Desktop shortcut.
 - `--launch`: Launches `rust-notepad.exe` after installation completes.
 - `--uninstall` (`/uninstall`): Removes installed binaries, shortcuts, and registry entries.
+
+## macOS Version (`macos/`)
+
+A native Swift/AppKit port (**Mac Notepad**) targeting macOS 14+ lives under `macos/`:
+
+- **CoreText Editor & Piece-Table Engine:** Virtualized line rendering with line-number gutter, inline IME composition, word wrap, zoom (`0.5×`–`3.0×`), draggable/tear-off tab strip, Find & Replace (plain case-insensitive & regex), session restore, and dirty-tab/window close prompts.
+- **Huge-File `mmap` & Encodings:** Loads files `<= 4 MB` in memory and maps `> 4 MB` regular files read-only via `mmap` with background line indexing; round-trips `UTF-8`, `UTF-8 BOM`, `UTF-16 LE/BE`, and `LF`/`CRLF`; watches open files with `DispatchSource` for external modifications.
+- **Built-in Bug Reporter (`⌘⌥B` / Help → Report a Bug…):** Thread-safe diagnostic ring buffer, crash capture (`~/Library/Logs/MacNotepad/last-crash.txt`), automatic home-path redaction, Markdown export, and GitHub issue pre-fill.
+- **Download:** Grab `Mac.Notepad.Installer.pkg` or `mac-notepad-setup` from [Releases](https://github.com/Kertik-Creative/rust-notepad/releases) (unsigned ad-hoc builds; if Gatekeeper warns on download, use **System Settings → Privacy & Security → Open Anyway** or `xattr -dr com.apple.quarantine <file>`).
+
+### Building & Testing on macOS
+
+```zsh
+cd macos
+swift run MacNotepadSelfTest
+./package_app.sh
+./installer/build_installer.sh
+```
